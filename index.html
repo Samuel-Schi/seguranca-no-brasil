@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Segurança no Brasil: crimes por estado, cidade e bairro</title>
+<meta name="description" content="Escolha o estado, a cidade e o bairro e veja os crimes registrados, com dados oficiais das secretarias de segurança e do Ministério da Justiça.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123a7c">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="vendor/fontes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fontes/barlow-semi-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="app">
+  <header id="placa">
+    <div class="topo">
+      <button id="inicio" type="button">Segurança no Brasil</button>
+      <button id="direto" type="button"><svg class="ic" aria-hidden="true"><use href="#i-lupa"/></svg>Buscar pelo nome</button>
+    </div>
+    <div id="filtro" role="group" aria-label="Escolha o lugar"></div>
+  </header>
+  <main id="painel" tabindex="-1"><p class="espera">Carregando os números…</p></main>
+  <section id="mapa" aria-label="Mapa">
+    <div id="gl"></div>
+    <p id="carga">Carregando o mapa…</p>
+    <div id="leg"></div>
+  </section>
+</div>
+
+<dialog id="esc" aria-labelledby="esc-t">
+  <div class="esc-topo">
+    <h2 id="esc-t"></h2>
+    <button type="button" id="esc-x" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <label class="campo"><svg class="ic" aria-hidden="true"><use href="#i-lupa"/></svg>
+    <input id="esc-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="esc-l" aria-autocomplete="list"></label>
+  <div id="esc-l" role="listbox" aria-labelledby="esc-t"></div>
+</dialog>
+
+<svg hidden>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

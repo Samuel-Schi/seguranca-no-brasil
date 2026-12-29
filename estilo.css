@@ -1,0 +1,146 @@
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(vendor/fontes/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(vendor/fontes/barlow-500.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(vendor/fontes/barlow-600.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(vendor/fontes/barlow-700.woff2) format("woff2")}
+@font-face{font-family:Placa;font-weight:600;font-display:swap;src:url(vendor/fontes/barlow-semi-600.woff2) format("woff2")}
+@font-face{font-family:Placa;font-weight:700;font-display:swap;src:url(vendor/fontes/barlow-semi-700.woff2) format("woff2")}
+
+/* Azul é navegação e seleção. Tijolo é só para número de crime. */
+:root{
+  color-scheme:light dark;
+  --fundo:light-dark(#fff,#141a26);
+  --fundo2:light-dark(#eff3f8,#1d2534);
+  --tinta:light-dark(#152033,#eaf0f9);
+  --tinta2:light-dark(#4d5b72,#a8b5ca);
+  --linha:light-dark(#d5dde8,#303b4f);
+  --azul:light-dark(#123a7c,#1c4b9b);
+  --link:light-dark(#1a4fa8,#9dc0ff);
+  --tijolo:light-dark(#b04a2f,#e58d66);
+  --trilho:light-dark(#e7ebf1,#2a3446);
+  --agua:light-dark(#dfe7f0,#0d121b);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--fundo);color:var(--tinta);font:400 1rem/1.5 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.625rem;line-height:1.2;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:1.1875rem;line-height:1.3;font-weight:600}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:var(--link);text-underline-offset:3px}
+::selection{background:#ffd84d;color:#152033}
+:focus-visible{outline:3px solid light-dark(#1a4fa8,#ffd84d);outline-offset:2px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+#app{display:grid;height:100%;grid-template:auto minmax(0,1fr)/clamp(360px,34vw,460px) minmax(0,1fr);grid-template-areas:"placa mapa" "painel mapa"}
+
+/* A placa de rua */
+#placa{grid-area:placa;padding:12px;background:var(--fundo)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.topo button{min-height:40px;border:0;background:none;border-radius:8px;padding:0 8px}
+.topo button:hover{background:var(--fundo2)}
+#inicio{font-weight:700;font-size:1.0625rem}
+#direto{display:flex;align-items:center;gap:6px;color:var(--link);font-weight:500}
+#filtro{background:var(--azul);color:#fff;border-radius:14px;padding:5px}
+#filtro .aro{border:2px solid #ffffffd9;border-radius:10px;overflow:hidden}
+#filtro button{display:grid;grid-template-columns:4.25rem minmax(0,1fr) 20px;align-items:center;gap:8px;width:100%;min-height:50px;padding:0 12px;border:0;background:none;color:#fff;text-align:left}
+#filtro button+button{border-top:1px solid #ffffff40}
+#filtro button:hover:not(:disabled){background:#ffffff1c}
+#filtro button:active:not(:disabled){background:#ffffff30}
+#filtro button:focus-visible{outline-color:#ffd84d;outline-offset:-4px}
+#filtro small{font-size:.875rem;color:#d3e0f7}
+#filtro b{font:700 1.3125rem/1.15 Placa,Barlow,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#filtro .vago b{font-weight:600;font-size:1.0625rem}
+#filtro button:disabled{cursor:default;color:#c3d3ee}
+#filtro button:disabled .ic{visibility:hidden}
+
+/* Lista de escolha */
+#esc{position:fixed;margin:0;padding:0;border:1px solid var(--linha);border-radius:14px;background:var(--fundo);color:var(--tinta);width:min(436px,calc(100vw - 24px));height:min(560px,70vh);overflow:hidden}
+#esc[open]{display:flex;flex-direction:column}
+#esc::backdrop{background:#0a122266}
+.esc-topo{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 6px 16px}
+.esc-topo button{display:grid;place-content:center;width:44px;height:44px;border:0;border-radius:10px;background:none}
+.esc-topo button:hover{background:var(--fundo2)}
+.campo{display:flex;align-items:center;gap:10px;margin:0 12px 8px;padding:0 12px;height:48px;border:1.5px solid light-dark(#7c8aa1,#66758f);border-radius:10px;color:var(--tinta2)}
+.campo:focus-within{border-color:var(--link);outline:2px solid var(--link);outline-offset:-1px}
+.campo input{flex:1;height:100%;border:0;outline:0;background:none;color:var(--tinta);caret-color:var(--link);font-size:1rem}
+.campo input::placeholder{color:var(--tinta2);opacity:1}
+#esc-l{flex:1;overflow-y:auto;padding:0 8px 8px;overscroll-behavior:contain}
+#esc-l [role=option]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;min-height:46px;padding:6px 10px;border-radius:8px;cursor:pointer;line-height:1.3}
+#esc-l [role=option]:hover{background:var(--fundo2)}
+#esc-l [aria-selected=true]{background:light-dark(#dce8fb,#29406b)}
+#esc-l small{color:var(--tinta2);font-size:.875rem}
+#esc-l p{padding:14px 10px;color:var(--tinta2)}
+
+/* Painel */
+#painel{grid-area:painel;overflow-y:auto;padding:14px 20px 40px;overscroll-behavior:contain;scrollbar-color:var(--linha) transparent;outline:0}
+.espera{color:var(--tinta2)}
+.sub{color:var(--tinta2);margin-top:6px}
+section>h2{margin-bottom:4px}
+#painel>section{margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.chips button{min-height:40px;padding:0 13px;border:1px solid light-dark(#a9b6c8,#4a5870);border-radius:99px;background:none;font-size:.9375rem;font-weight:500}
+.chips button:hover{background:var(--fundo2)}
+.chips [aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+
+.r{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;column-gap:8px;align-items:baseline;width:calc(100% + 16px);margin-inline:-8px;padding:8px;border:0;border-radius:8px;background:none;text-align:left}
+button.r:hover{background:var(--fundo2)}
+.r>span{overflow-wrap:anywhere}
+.r .p,.r small{color:var(--tinta2);font-size:.875rem}
+.r b{font-weight:600}
+.r i{grid-column:2/4;height:6px;margin-top:5px;border-radius:0 4px 4px 0;background:linear-gradient(var(--tijolo) 0 0) 0/var(--w) 100% no-repeat var(--trilho)}
+.r.s{grid-template-columns:minmax(0,1fr) auto}.r.s i{grid-column:1/3}
+.r.on{background:light-dark(#dce8fb,#29406b)}
+.r.on .p{color:inherit}
+
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th,td{padding:9px 0 9px 12px;text-align:right;border-bottom:1px solid var(--linha);vertical-align:baseline}
+th:first-child,td:first-child{padding-left:0;text-align:left}
+thead th{font-size:.875rem;font-weight:500;color:var(--tinta2);line-height:1.25;vertical-align:bottom}
+tbody th{font-weight:500}tbody td:nth-child(3){font-weight:600}.bai td:nth-child(3){font-weight:400}
+td small{color:var(--tinta2);font-size:.875rem}
+
+.nota{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--fundo2);font-size:.9375rem}
+.bai{margin-top:18px;padding:16px;border:2px solid var(--link);border-radius:14px}
+.bai h2{font:700 1.375rem/1.2 Placa,Barlow,sans-serif}
+.bai .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bot{min-height:44px;padding:0 14px;border:1px solid light-dark(#7c8aa1,#66758f);border-radius:10px;background:none;font-weight:500}
+.bot:hover{background:var(--fundo2)}
+.mais{width:100%;margin-top:8px}
+.fontes{margin-top:30px;padding-top:14px;border-top:1px solid var(--linha);color:var(--tinta2);font-size:.9375rem}
+.fontes p+p{margin-top:8px}
+
+/* Mapa */
+#mapa{grid-area:mapa;position:relative;background:var(--agua)}
+#gl{position:absolute;inset:0;font:inherit}
+.rot{font:600 12px Barlow,sans-serif;color:var(--tinta);pointer-events:none;paint-order:stroke;-webkit-text-stroke:3.5px var(--fundo);white-space:nowrap}
+.maplibregl-popup{pointer-events:none}
+.maplibregl-popup-content{background:#152033;color:#fff;border-radius:10px;padding:8px 12px;font:14px/1.35 Barlow,sans-serif;box-shadow:0 6px 16px #0a122244}
+.maplibregl-popup-tip{display:none}.maplibregl-popup-content b{display:block;font-weight:600}
+.maplibregl-ctrl-group{border-radius:10px;overflow:hidden;background:var(--fundo)}.maplibregl-ctrl-group button{width:44px;height:44px}
+@media(prefers-color-scheme:dark){.maplibregl-ctrl-icon{filter:invert(1)}}
+#leg{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:10px 12px;border-radius:12px;background:var(--fundo);font-size:.875rem;line-height:1.3}
+#leg:empty{display:none}
+#leg div{display:flex;gap:2px;margin-top:6px}#leg span{flex:1 0 auto;min-width:44px;padding:0 4px;white-space:nowrap;text-align:center}
+#leg i{display:block;height:10px;margin:0 -4px 3px}
+#carga{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;color:var(--tinta2);pointer-events:none}
+#carga:empty{display:none}
+
+@media(max-width:760px){
+  #app{grid-template:auto 36% minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"placa" "mapa" "painel"}
+  #placa{padding:4px 8px 8px}
+  .topo{margin-bottom:2px}
+  #filtro .aro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #filtro button{grid-template-columns:minmax(0,1fr) 16px;gap:0 2px;min-height:56px;padding:5px 6px 6px 9px;align-content:center}
+  #filtro button+button{border-top:0;border-left:1px solid #ffffff40}
+  #filtro small{grid-column:1/3;font-size:.8125rem;line-height:1.2}
+  #filtro b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;font-size:1rem;line-height:1.1}#filtro .vago b{font-size:1rem}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+  #filtro .ic{width:16px;height:16px}
+  #esc{inset:auto 0 0;width:100%;max-width:none;height:85dvh;max-height:none;border:0;border-radius:16px 16px 0 0}
+  #painel{padding:16px 16px 40px}
+  #leg{left:8px;bottom:8px;padding:6px 8px;font-size:.8125rem}#leg span{min-width:40px}
+  h1{font-size:1.4375rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
