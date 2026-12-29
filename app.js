@@ -57,6 +57,7 @@ const compara = (v, b) => {
 function placa() {
   const b = bai != null && B ? B.lista[bai] : null, tem = cid && D.bairros[cid];
   const linha = (id, rot, val, vago, off) => `<button type="button" data-f="${id}" class="${val ? '' : 'vago'}" ${off ? 'disabled' : ''} aria-haspopup="dialog"><small>${rot}</small><b>${esc(val || vago)}</b>${ic('seta')}</button>`;
+  $('limpar').hidden = !uf;
   $('filtro').innerHTML = '<div class="aro">' +
     linha('uf', 'Estado', uf && NU[uf], 'Escolher') +
     linha('cid', 'Cidade', cid && CI[cid][NOME], uf ? 'Escolher' : '–', !uf) +
@@ -76,6 +77,10 @@ function abre(m, el) {
     ...UFS.map(u => ({n: NU[u], d: 'Estado', h: 'uf-' + u.toLowerCase()})),
     ...[...C].sort((a, b) => b[POP] - a[POP]).map(c => ({n: c[NOME], d: 'Cidade, ' + c[UF], h: 'c-' + c[ID]})),
     ...BUSCA.map(([n, id]) => ({n, d: `Bairro, ${CI[id][NOME]}`, h: `c-${id}/${slug(n)}`}))];
+  // primeira linha: volta um nível
+  if (m === 'uf' && uf) itens.unshift({n: 'Brasil inteiro', d: '', h: ''});
+  if (m === 'cid' && cid) itens.unshift({n: 'Todas as cidades', d: '', h: 'uf-' + uf.toLowerCase()});
+  if (m === 'bai' && bai != null) itens.unshift({n: 'Todos os bairros', d: '', h: 'c-' + cid});
   for (const x of itens) x.k = norm(x.n);
   $('esc-t').textContent = t;
   $('esc-q').value = '';
@@ -112,7 +117,7 @@ function usa(i) {
   const x = vistos[i]; if (!x) return;
   const m = modo; $('esc').close();
   if (m === 'cmp') { outro = x.i; painel(false); }
-  else if (m === 'bai') escolhe(x.i, true);
+  else if (m === 'bai' && x.h == null) escolhe(x.i, true);
   else ir(x.h);
 }
 $('esc-q').addEventListener('input', filtra);
@@ -126,6 +131,7 @@ $('esc').addEventListener('click', e => { if (e.target === $('esc')) $('esc').cl
 $('filtro').addEventListener('click', e => { const b = e.target.closest('button'); if (b) abre(b.dataset.f, b); });
 $('direto').addEventListener('click', e => abre('tudo', e.currentTarget));
 $('inicio').addEventListener('click', () => ir(''));
+$('limpar').addEventListener('click', () => { ir(''); $('filtro').querySelector('button').focus(); });
 
 /* ---------- painel ---------- */
 const barra = (p, n, v, w, a = '', on) => `<${a ? 'button type="button"' : 'div'} class="r ${p == null ? 's' : ''} ${on ? 'on' : ''}" ${a} ${on ? 'aria-current="true"' : ''}>${p == null ? '' : `<span class="p">${p}</span>`}<span>${n}</span><b>${v}</b><i style="--w:${w}%"></i></${a ? 'button' : 'div'}>`;

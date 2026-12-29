@@ -41,7 +41,9 @@ a{color:var(--link);text-underline-offset:3px}
 .topo button{min-height:40px;border:0;background:none;border-radius:8px;padding:0 8px}
 .topo button:hover{background:var(--fundo2)}
 #inicio{font-weight:700;font-size:1.0625rem}
-#direto{display:flex;align-items:center;gap:6px;color:var(--link);font-weight:500}
+#inicio{margin-right:auto;white-space:nowrap}
+#direto,#limpar{display:flex;align-items:center;gap:6px;color:var(--link);font-weight:500;white-space:nowrap}
+#limpar{border:1px solid light-dark(#7c8aa1,#66758f);color:var(--tinta)}#limpar .ic{width:16px;height:16px}
 #filtro{background:var(--azul);color:#fff;border-radius:14px;padding:5px}
 #filtro .aro{border:2px solid #ffffffd9;border-radius:10px;overflow:hidden}
 #filtro button{display:grid;grid-template-columns:4.25rem minmax(0,1fr) 20px;align-items:center;gap:8px;width:100%;min-height:50px;padding:0 12px;border:0;background:none;color:#fff;text-align:left}
@@ -130,7 +132,7 @@ td small{color:var(--tinta2);font-size:.875rem}
 @media(max-width:760px){
   #app{grid-template:auto 36% minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"placa" "mapa" "painel"}
   #placa{padding:4px 8px 8px}
-  .topo{margin-bottom:2px}
+  .topo{margin-bottom:4px}
   #filtro .aro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   #filtro button{grid-template-columns:minmax(0,1fr) 16px;gap:0 2px;min-height:56px;padding:5px 6px 6px 9px;align-content:center}
   #filtro button+button{border-top:0;border-left:1px solid #ffffff40}
